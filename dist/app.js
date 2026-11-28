@@ -19,13 +19,15 @@ const activities = [
   },
   {
     id: 'gravity', city: 'jeju', title: "Дочка за рулём, папа сзади", kind: "9.81 Park · полдня",
-    lettering: "9.81", rules: "https://www.981park.com/board/117",
+    photo: "981-park-jeju.png", alt: "Гравитационные карты на старте в 9.81 Park на Чеджу",
+    rules: "https://www.981park.com/board/117",
     text: "В субботу 12 июня можно поменять паром на гравитационный карт. В режиме Junior ребёнок 10–13 лет ростом от 140 см рулит сам, взрослый едет сзади. Карт разгоняется под уклон без педали газа.",
     map: "9.81파크 제주",
   },
   {
     id: 'luge', city: 'busan', title: "Съехать с горы на люже", kind: "Skyline Luge · 2–3 часа",
-    lettering: "LUGE", rules: "https://busan.skylineluge.kr/en/visiting-us/faqs/",
+    photo: "skyline-luge-busan.jpg", alt: "Тележки на извилистой трассе Skyline Luge в Пусане",
+    rules: "https://busan.skylineluge.kr/en/visiting-us/faqs/",
     text: "Наверх — на кресельном подъёмнике. Вниз — каждый на своей тележке с рулём и тормозом. Самостоятельный спуск разрешают с 6 лет при росте от 110 см, допуск подтверждает инструктор. Удобно совместить с храмом Хэдон Ёнгунса.",
     map: "스카이라인루지 부산",
   },
