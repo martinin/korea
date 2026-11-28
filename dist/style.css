@@ -99,6 +99,32 @@ nav a:hover, .footer a:hover { text-decoration: underline; text-underline-offset
 .work-facts strong, .work-facts span { display: block; line-height: 1.43; }
 .work-facts strong { margin-bottom: .16rem; }
 
+.stay-section { background: #f1ede0; }
+.stays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.9rem, 2vw, 1.4rem); }
+.stay { overflow: clip; min-width: 0; background: var(--white); border: 1px solid var(--line); border-radius: 1.45rem; display: flex; flex-direction: column; }
+.stay-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem; }
+.stay-photos figure { margin: 0; min-width: 0; position: relative; }
+.stay-photos a { display: block; background: #e6e2d7; }
+.stay-photos a:focus-visible { outline-offset: -4px; }
+.stay-photos img { aspect-ratio: 3 / 2; object-position: center; }
+.stay-photos .stay-photo-sono { object-position: 50% 73%; }
+.stay-photos .stay-photo-paradise { object-position: 84% 50%; }
+.stay-photos figcaption { padding: .5rem .65rem; font-size: .84rem; line-height: 1.35; color: var(--muted); }
+.stay-copy { display: flex; flex: 1; flex-direction: column; gap: .65rem; padding: clamp(1rem, 3vw, 1.65rem); border-top: .32rem solid var(--tone); }
+.stay-date { font-size: .9rem; font-weight: 800; color: var(--muted); }
+.stay h3 { font-size: clamp(1.55rem, 3vw, 2.2rem); line-height: 1.05; letter-spacing: -.04em; }
+.stay-links { display: flex; flex-wrap: wrap; gap: .45rem 1rem; margin-top: auto; padding-top: .3rem; }
+.stay-links a { font-size: .94rem; font-weight: 800; text-underline-offset: .23rem; }
+@media (max-width: 720px) {
+  .stays { grid-template-columns: 1fr; }
+}
+@media (max-width: 500px) {
+  .topbar { flex-wrap: wrap; gap: 0; padding-block: .45rem .2rem; }
+  .topbar nav { width: 100%; justify-content: space-between; gap: .35rem; margin-left: 0; }
+  .topbar nav a { font-size: .82rem; }
+  section, article[id], #top { scroll-margin-top: 6.5rem; }
+}
+
 .activity-section { background: #dff2fe; }
 .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
 .filters button { background: #f6fbff; border: 1px solid #9ab4ce; border-radius: 9rem; min-height: 2.55rem; padding: .45rem .88rem; font-size: .91rem; font-weight: 800; }
