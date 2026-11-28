@@ -18,16 +18,23 @@ const activities = [
     map: 'Haeundae Blueline Park Mipo Station 해운대 블루라인파크 미포정거장',
   },
   {
+    id: 'clubd-oasis', city: 'busan', title: 'Аквапарк и горячие купели у моря', kind: 'CLUBD Oasis · полдня', rain: true,
+    photo: 'haeundae-lct.jpg', alt: 'Башни Haeundae LCT, где находится CLUBD Oasis, вечером',
+    text: 'После раздельных раздевалок встречаемся в открытых купелях Чхонсу-дан на пятом этаже. В воду можно вместе, в купальниках. Билет Water Park включает горки и купели, Spa — купели и сауну, Combo — все три зоны. Для аквапарка нужны головной убор и акваобувь.',
+    map: '클럽디 오아시스',
+    details: { url: 'https://clubdoasis.com/guide/en/charge', label: 'Билеты' },
+  },
+  {
     id: 'gravity', city: 'jeju', title: "Дочка за рулём, папа сзади", kind: "9.81 Park · полдня",
     photo: "981-park-jeju.png", alt: "Гравитационные карты на старте в 9.81 Park на Чеджу",
-    rules: "https://www.981park.com/board/117",
+    details: { url: 'https://www.981park.com/board/117', label: 'Правила парка' },
     text: "В субботу 12 июня можно поменять паром на гравитационный карт. В режиме Junior ребёнок 10–13 лет ростом от 140 см рулит сам, взрослый едет сзади. Карт разгоняется под уклон без педали газа.",
     map: "9.81파크 제주",
   },
   {
     id: 'luge', city: 'busan', title: "Съехать с горы на люже", kind: "Skyline Luge · 2–3 часа",
     photo: "skyline-luge-busan.jpg", alt: "Тележки на извилистой трассе Skyline Luge в Пусане",
-    rules: "https://busan.skylineluge.kr/en/visiting-us/faqs/",
+    details: { url: 'https://busan.skylineluge.kr/en/visiting-us/faqs/', label: 'Правила парка' },
     text: "Наверх — на кресельном подъёмнике. Вниз — каждый на своей тележке с рулём и тормозом. Самостоятельный спуск разрешают с 6 лет при росте от 110 см, допуск подтверждает инструктор. Удобно совместить с храмом Хэдон Ёнгунса.",
     map: "스카이라인루지 부산",
   },
@@ -48,6 +55,13 @@ const activities = [
     photo: "maze.webp", alt: "Парк-лабиринт Кимнён на Чеджу",
     text: "На входе отдаём карту дочке. Её задача — провести вас между высокими живыми изгородями до мостика и позвонить в колокол. Успеете вернуться к обеду в Хамдок.",
     map: "김녕미로공원",
+  },
+  {
+    id: 'stone-park', city: 'jeju', title: 'Найти каменных дедушек Чеджу', kind: 'Jeju Stone Park · 2–3 часа',
+    photo: 'jeju-stone-park.jpg', alt: 'Ряд каменных статуй тольхарубанов в парке камней на Чеджу',
+    text: 'Пройти по лесной тропе к базальтовым тольхарубанам и выбрать самого забавного. Потом заглянуть в музей камня и посмотреть, как небо отражается в пруду Sky Pond. Подойдёт для ясного утра до созвонов.',
+    map: '제주돌문화공원',
+    details: { url: 'https://www.visitjeju.net/en/themtour/view?contentsid=CONT_000000000500547', label: 'О парке' },
   },
   {
     id: 'cablecar', city: 'busan', title: "Море под прозрачным полом", kind: "Канатная дорога Сондо · полдня",
@@ -120,6 +134,13 @@ const activities = [
     photo: "busan-aquarium.webp", alt: "Рыба в океанариуме Пусана",
     text: 'Если над пляжем затянуло небо, зайти в SEA LIFE. Он прямо у набережной Хэундэ.',
     map: 'SEA LIFE Busan Aquarium 씨라이프 부산 아쿠아리움',
+  },
+  {
+    id: 'maritime-museum', city: 'busan', title: 'Разобраться, как корабли находят путь', kind: 'Морской музей на Ёндо · 1–2 часа', rain: true,
+    photo: 'busan-maritime-museum.jpg', alt: 'Стеклянное здание Национального морского музея на острове Ёндо в Пусане',
+    text: 'На острове Ёндо можно рассмотреть модели кораблей и старинные приборы в зале навигации. На третьем этаже есть аквариум и морские медиаинсталляции. Удобный запасной план на дождь. По понедельникам музей обычно закрыт.',
+    map: '국립해양박물관',
+    details: { url: 'https://mmk.or.kr/mobile/eng/', label: 'Сайт музея' },
   },
   {
     id: 'gyeongju', city: 'busan', title: 'Один день в Кёнджу', kind: 'Поездка из Пусана · целый день',
@@ -222,10 +243,10 @@ function createCard(activity) {
   mapLink.href = 'https://map.naver.com/p/search/' + encodeURIComponent(activity.map.replace(/^[^가-힣]+ (?=[가-힣])/, ''));
   mapLink.setAttribute('aria-label', 'На карте — ' + activity.title);
   actions.append(save, mapLink);
-  if (activity.rules) {
-    const rules = element('a', '', 'Правила парка');
-    rules.href = activity.rules;
-    actions.append(rules);
+  if (activity.details) {
+    const details = element('a', '', activity.details.label);
+    details.href = activity.details.url;
+    actions.append(details);
   }
   body.append(actions);
   card.append(body);
