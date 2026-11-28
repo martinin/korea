@@ -3,37 +3,169 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Поездка в Корею</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      display: grid;
-      min-height: 100svh;
-      margin: 0;
-      padding: clamp(1rem, 6vw, 5rem);
-      background: #173b34;
-      color: #173b34;
-      font-family: system-ui, sans-serif;
-    }
-    main {
-      align-self: center;
-      justify-self: center;
-      width: min(100%, 42rem);
-      padding: clamp(1.5rem, 7vw, 5rem);
-      border-radius: 1.25rem;
-      background: #f9f6ec;
-    }
-    .korean { margin: 0 0 1rem; color: #9d3c2d; font-size: 1.25rem; font-weight: 700; }
-    h1 { margin: 0; font-size: clamp(2rem, 7vw, 4.5rem); line-height: 1; letter-spacing: -.04em; }
-    p { margin: 1.25rem 0 0; font-size: 1.125rem; line-height: 1.55; }
-  </style>
+  <meta name="theme-color" content="#fdf9ef">
+  <meta name="description" content="Семейный маршрут на 4–20 июня 2027: выходные в Сеуле, море на Чеджу и приключения в Пусане.">
+  <meta name="robots" content="noindex">
+  <title>Корея у моря · Июнь 2027</title>
+  <link rel="icon" href="media/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <main>
-    <p class="korean" lang="ko">한국 여행</p>
-    <h1>Поездка в Корею</h1>
-    <p>Сайт скоро будет здесь.</p>
+  <a class="skip" href="#route">К маршруту</a>
+  <header class="sitehead">
+    <div class="shell topbar">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">≈</span> Корея у моря</a>
+      <nav aria-label="Разделы сайта">
+        <a href="#route">Маршрут</a>
+        <a href="#activities">Активности</a>
+        <a href="#tickets">Билеты</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="media/hero.webp" alt="Бирюзовая бухта Хамдок и холм Соубон на Чеджу" fetchpriority="high">
+      <div class="hero-shade"></div>
+      <div class="shell hero-inner">
+        <p class="hero-date"><time datetime="2027-06-04">4</time>–<time datetime="2027-06-20">20 июня 2027</time></p>
+        <h1 id="hero-title">Корея<br><em>у моря.</em></h1>
+        <p class="hero-copy">Выходные в Сеуле, шесть ночей у моря и капсула над берегом Пусана.</p>
+        <a class="button button-bright" href="#route">Смотреть маршрут</a>
+      </div>
+      <div class="postcards" aria-label="Идеи для поездки">
+        <a class="postcard postcard-park" href="#act-lotte"><img src="media/lotte.webp" alt=""><span><small>Сеул</small>Lotte World</span></a>
+        <a class="postcard postcard-coast" href="#act-capsule"><img src="media/capsule.webp" alt=""><span><small>Пусан</small>Капсула над морем</span></a>
+      </div>
+      <span class="photo-pin"><span aria-hidden="true"></span> Хамдок, Чеджу</span>
+    </section>
+
+    <div class="tripbar" aria-label="Остановки по маршруту">
+      <div class="shell tripbar-inner">
+        <a href="#seoul-start"><span class="dot coral"></span><strong>Сеул</strong><small>5–7 июня</small></a>
+        <a href="#jeju"><span class="dot lime"></span><strong>Чеджу</strong><small>7–13 июня</small></a>
+        <a href="#busan"><span class="dot blue"></span><strong>Пусан</strong><small>13–17 июня</small></a>
+        <a href="#seoul-finish"><span class="dot coral"></span><strong>Сеул</strong><small>17–20 июня</small></a>
+      </div>
+    </div>
+
+    <section class="shell section" id="route" aria-labelledby="route-title">
+      <div class="section-heading">
+        <h2 id="route-title">Маршрут</h2>
+        <p>Четыре остановки и 15 ночей в Корее.</p>
+      </div>
+      <div class="chapters">
+        <article id="seoul-start" class="chapter chapter-coral">
+          <div class="chapter-image"><img src="media/seoul.webp" alt="Дворец Кёнбоккун в Сеуле на фоне горы Пугаксан" width="2250" height="1500" loading="lazy"><span>서울 · Сеул</span></div>
+          <div class="chapter-copy">
+            <p class="chapter-date">5–7 июня · 2 ночи</p>
+            <h3>Первые выходные<br> в Сеуле</h3>
+            <p>База в Хондэ. В субботу прилёт, ужин и прогулка по району. В воскресенье — дворец в ханбоках, Инсадон и вечер у реки Хан.</p>
+            <a class="chapter-link" href="#activities" data-show-city="seoul">Идеи для Сеула</a>
+          </div>
+        </article>
+        <article id="jeju" class="chapter chapter-lime">
+          <div class="chapter-image"><img src="media/jeju.webp" alt="Вулканический кратер Сонсан-Ильчхульбон со стороны моря" width="1280" height="834" loading="lazy"><span>제주 · Чеджу</span></div>
+          <div class="chapter-copy">
+            <p class="chapter-date">7–13 июня · 6 ночей</p>
+            <h3>Море с<br> понедельника</h3>
+            <p>Утренний рейс из Гимпо и заселение у пляжа Хамдок. До созвонов гуляем вдоль бухты. Субботу оставляем на поездку к вулкану или целый день у моря.</p>
+            <a class="chapter-link" href="#activities" data-show-city="jeju">Идеи для Чеджу</a>
+          </div>
+        </article>
+        <article id="busan" class="chapter chapter-blue">
+          <div class="chapter-image"><img src="media/busan.webp" alt="Пляж Хэундэ и небоскрёбы Пусана" width="1280" height="929" loading="lazy"><span>부산 · Пусан</span></div>
+          <div class="chapter-copy">
+            <p class="chapter-date">13–17 июня · 4 ночи</p>
+            <h3>Город на<br> берегу</h3>
+            <p>Живём у Хэундэ. Капсула над побережьем, храм на скалах и вечерний мост Кванан. При желании один день отдадим Кёнджу.</p>
+            <a class="chapter-link" href="#activities" data-show-city="busan">Идеи для Пусана</a>
+          </div>
+        </article>
+        <article id="seoul-finish" class="chapter chapter-pink">
+          <div class="chapter-image"><img src="media/seoul-finish.webp" alt="Огни Сеула на фоне закатного неба, вид с горы Намсан" width="1280" height="581" loading="lazy"><span>서울 · Сеул</span></div>
+          <div class="chapter-copy">
+            <p class="chapter-date">17–20 июня · 3 ночи</p>
+            <h3>Ещё два дня<br> в Сеуле</h3>
+            <p>Возвращаемся на KTX. В пятницу — аттракционы в Lotte World, в субботу — кафе и магазины в Сёнсу. В воскресенье вылет домой.</p>
+            <a class="chapter-link" href="#activities" data-show-city="seoul">Идеи для Сеула</a>
+          </div>
+        </article>
+      </div>
+      <aside class="workweek" aria-labelledby="work-title">
+        <div>
+          <p class="work-date">7–11 июня · Хамдок</p>
+          <h3 id="work-title">Пляж до созвонов</h3>
+          <p>Если начать работу в 10:00 по Москве, на Чеджу будет 16:00. До этого можно вместе позавтракать, сходить к морю и погулять по набережной.</p>
+        </div>
+        <div class="work-facts">
+          <div><strong>Понедельник</strong><span>Попросить заселение к 15:00 и уточнить про Wi-Fi и стол в номере.</span></div>
+          <div><strong>Купание</strong><span>Море в июне около 20 °C. В 2026 Хамдок открыл купальный сезон 24 июня. Сроки на 2027 проверим перед поездкой.</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="activity-section" id="activities" aria-labelledby="activity-title">
+      <div class="shell section">
+        <div class="section-heading">
+          <div><h2 id="activity-title">Чем заняться</h2><p>Отмечай то, куда хочется. Выбор сохранится в этом браузере.</p></div>
+          <button id="saved-toggle" class="button button-outline" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> Мой план <span id="saved-count">0</span></button>
+        </div>
+        <div id="activity-filters" class="filters" role="group" aria-label="Показать активности">
+          <button type="button" data-filter="all" aria-pressed="true">Все</button>
+          <button type="button" data-filter="seoul" aria-pressed="false">Сеул</button>
+          <button type="button" data-filter="jeju" aria-pressed="false">Чеджу</button>
+          <button type="button" data-filter="busan" aria-pressed="false">Пусан</button>
+          <button type="button" data-filter="rain" aria-pressed="false">В дождь</button>
+        </div>
+        <p id="activity-status" class="sr-only" aria-live="polite"></p>
+        <div class="activities" id="activity-list"></div>
+        <noscript><p>Сеул: дворец Кёнбоккун, река Хан и Lotte World. Чеджу: Хамдок, Сонсан и океанариум. Пусан: Sky Capsule, Хэундэ, храм Хэдон Ёнгунса и поездка в Кёнджу.</p></noscript>
+      </div>
+    </section>
+
+    <section class="shell section logistics" id="tickets" aria-labelledby="tickets-title">
+      <div class="section-heading">
+        <h2 id="tickets-title">Билеты и дорога</h2>
+        <p>Цены на двоих из поиска 28 ноября 2026 года. Перед покупкой их нужно обновить.</p>
+      </div>
+      <div class="travel-list">
+        <article class="travel-row">
+          <span class="travel-date">4–20 июня</span><div><h3>Москва ⇄ Сеул</h3><p>5 июня прилёт в Инчхон в 13:55. 20 июня вылет в 10:50, прилёт в Москву в 17:20.</p></div><div class="travel-end"><strong>128 993 ₽</strong><a href="https://www.aviasales.ru/search/MOW0406SEL20062">Смотреть билеты</a></div>
+        </article>
+        <article class="travel-row">
+          <span class="travel-date">7 июня</span><div><h3>Гимпо → Чеджу</h3><p>11:10–12:25, Korean Air. Гимпо и Инчхон — разные аэропорты Сеула.</p></div><div class="travel-end"><strong>20 376 ₽</strong><a href="https://www.aviasales.ru/search/GMP0706CJU2">Смотреть билеты</a></div>
+        </article>
+        <article class="travel-row">
+          <span class="travel-date">13 июня</span><div><h3>Чеджу → Пусан</h3><p>08:45–09:45, Korean Air. Дальше едем в Хэундэ.</p></div><div class="travel-end"><strong>13 582 ₽</strong><a href="https://www.aviasales.ru/search/CJU1306PUS2">Смотреть билеты</a></div>
+        </article>
+        <article class="travel-row">
+          <span class="travel-date">17 июня</span><div><h3>Пусан → Сеул</h3><p>Поезд KTX от Busan Station до Seoul Station, около 2,5 часа.</p></div><div class="travel-end"><strong>От ₩108 800</strong><a href="https://www.korail.com/global/eng/main">Сайт Korail</a></div>
+        </article>
+      </div>
+      <div class="fare-note"><strong>162 951 ₽</strong><span>Сумма за перелёты на двоих по этим ценам. Поезд, отели и расходы на месте отдельно.</span></div>
+      <details class="practical">
+        <summary>Что проверить перед вылетом</summary>
+        <ul>
+          <li>Загранпаспорта и действующие правила въезда. Для взрослого с российским паспортом сейчас требуется <a href="https://www.k-eta.go.kr/portal/newapply/index.do?locale=EN">K-ETA</a>. Путешественники до 18 лет освобождены от K-ETA и подают бесплатную <a href="https://www.e-arrivalcard.go.kr/portal/guide/eacGuide.do?locale=E">e-Arrival Card</a> в течение трёх дней до прибытия.</li>
+          <li>На Чеджу — время заселения, Wi-Fi, доступ детей в бассейн и даты открытия пляжа.</li>
+          <li>Багаж на каждом рейсе, длительность пересадок и аэропорты в билетах.</li>
+        </ul>
+      </details>
+    </section>
   </main>
+  <dialog id="photo-viewer" aria-labelledby="viewer-title">
+    <div class="viewer-image"><img id="viewer-photo" alt=""><button class="viewer-close" type="button" aria-label="Закрыть фото" autofocus>×</button></div>
+    <div class="viewer-footer"><div><p id="viewer-location"></p><h2 id="viewer-title"></h2></div>
+      <div class="viewer-controls"><button type="button" data-step="-1" aria-label="Предыдущее фото">‹</button><button type="button" data-step="1" aria-label="Следующее фото">›</button></div>
+    </div>
+  </dialog>
+  <footer class="footer">
+    <div class="shell footer-content">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">≈</span> Корея у моря</a>
+      <span>4–20 июня 2027</span>
+      <a href="sources.html">Фото и источники</a>
+    </div>
+  </footer>
 </body>
 </html>
